@@ -84,4 +84,4 @@ List the assumptions you made, the checks you ran with their outcomes, the check
 
 ## Attribution
 
-The structure follows the four principles in [andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills/tree/2c606141936f1eeef17fa3043a72095b4765b9c2) (MIT), which derive from Andrej Karpathy's observations on coding agents. The nf-core guidance and examples are original.
+The structure follows the four principles in [andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills/tree/2c606141936f1eeef17fa3043a72095b4765b9c2), which derive from Andrej Karpathy's observations on coding agents. That repository declares MIT in its README and has no licence file or copyright notice to reproduce. The nf-core guidance and examples are original, under the [MIT licence](LICENSE).
