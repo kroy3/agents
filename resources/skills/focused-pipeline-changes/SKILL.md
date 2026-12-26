@@ -34,7 +34,7 @@ Use the first row that meets the need:
 | Add a tool                                  | `nf-core modules install {tool}`                                          |
 | Add a tool that nf-core/modules lacks       | Local module created with nf-core tools                                   |
 
-Add a pipeline parameter only if users need to set the value at launch. Each parameter also needs an entry in `nextflow_schema.json` and becomes part of the public interface.
+Add a pipeline parameter only if users need to set the value at launch. Each parameter needs a default in `params` of `nextflow.config` and an entry in `nextflow_schema.json` (the schema default does not backfill at runtime), and becomes part of the public interface.
 
 Leave out code that serves no current request:
 
@@ -61,17 +61,19 @@ Exit status 0 is insufficient evidence. Nextflow reports success when a channel 
 
 ## Keep the diff to the request
 
-Compare the working tree with the target branch before each commit:
+Compare the working tree with the target branch before each commit. Use the remote that points at the nf-core repository, by convention `upstream`. `origin` is usually a fork, and its `dev` can be outdated:
 
 ```bash
-git diff --merge-base origin/dev --stat
-git diff --merge-base origin/dev --name-only -- modules/nf-core subworkflows/nf-core
+git fetch upstream dev
+git diff --merge-base upstream/dev --stat
+git diff --merge-base upstream/dev --name-only -- modules/nf-core subworkflows/nf-core
 ```
 
-The second command lists changes to shared components. Every path it prints needs an install, an update or a patch recorded in `modules.json`.
+The last command lists changes to shared components. Every path it prints needs an install, an update or a patch recorded in `modules.json`.
 
 - Trace each changed hunk to the request. Revert hunks that have no link to it.
-- Run `nextflow lint -format` on a file before you edit it. The formatter rewrites the whole file, so commit any resulting diff separately from the functional change.
+- Stage your edit, then run `nextflow lint -format` on the file. Add `-harshil-alignment` if the file aligns its `include` braces. The formatter rewrites the whole file, and `git diff` then shows only its hunks. Keep those in lines you touched and revert the rest.
+- Tell the user if the base revision of a file needs formatting, and leave its other lines as they are.
 - Match the surrounding style, including channel names and alignment.
 - Remove what your change orphans: `include` statements, `withName` selectors, parameters and their schema entries.
 - Report unrelated defects to the user and leave the code as it is.

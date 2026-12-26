@@ -77,7 +77,7 @@ workflow {
 }
 ```
 
-Count finished tasks per process when you verify a run. The template writes the trace file to `pipeline_info` in the output directory:
+Count finished tasks per process when you verify a run, and compare the list with the processes the change should run: a process that never ran does not appear. The template writes the trace file to `pipeline_info` in the output directory:
 
 ```bash
 awk -F'\t' 'NR == 1 { for (i = 1; i <= NF; i++) c[$i] = i; next }
