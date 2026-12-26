@@ -72,6 +72,7 @@ git diff --merge-base upstream/dev --name-only -- modules/nf-core subworkflows/n
 The last command lists changes to shared components. Every path it prints needs an install, an update or a patch recorded in `modules.json`.
 
 - Trace each changed hunk to the request. Revert hunks that have no link to it.
+- Add the `CHANGELOG.md` line that `AGENTS.md` asks for, as part of the request. If the PR number is unknown, leave it out and tell the user.
 - Stage your edit, then run `nextflow lint -format` on the file. Add `-harshil-alignment` if the file aligns its `include` braces. The formatter rewrites the whole file, and `git diff` then shows only its hunks. Keep those in lines you touched and revert the rest.
 - Tell the user if the base revision of a file needs formatting, and leave its other lines as they are.
 - Match the surrounding style, including channel names and alignment.
